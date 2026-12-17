@@ -13,10 +13,12 @@
       ["./scripts/verify"]
     ]
   },
+  "integration_gate": {
+    "commands": []
+  },
   "branch_protection": {
     "branches": {
-      "develop": ["lifecycle-verify"],
-      "main": ["lifecycle-verify"]
+      "develop": ["lifecycle-verify"]
     }
   },
   "required_ci": ["lifecycle-verify"],
