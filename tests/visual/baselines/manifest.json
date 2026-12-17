@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "files": {
+    "tests/visual/baselines/footer-desktop.png": "9f33540166344af70fde4577f4f51cd54686b5033eb96c31c648c872386ba7c3",
+    "tests/visual/baselines/footer-mobile.png": "e1249f00a03f08701470c4bb21a1827770da119e56b50c11753abe92e657f65c"
+  }
+}

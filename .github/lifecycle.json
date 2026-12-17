@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "base": "develop",
+  "feature_prefix": "feature/",
+  "merge_strategy": "merge",
+  "commit_gate": {
+    "commands": [
+      ["./scripts/verify"]
+    ]
+  },
+  "readiness_gate": {
+    "commands": [
+      ["./scripts/verify"]
+    ]
+  },
+  "branch_protection": {
+    "branches": {
+      "develop": ["lifecycle-verify"],
+      "main": ["lifecycle-verify"]
+    }
+  },
+  "required_ci": ["lifecycle-verify"],
+  "required_review": false,
+  "visual_verification_gate": {
+    "ui_paths": [
+      "src",
+      ".storybook"
+    ],
+    "baseline_paths": [
+      "tests/visual/baselines"
+    ],
+    "baseline_manifest": "tests/visual/baselines/manifest.json",
+    "configuration_paths": [
+      ".storybook",
+      "playwright.config.ts",
+      "tests/visual/fixtures.json",
+      "tests/visual/footer.spec.ts",
+      "tests/visual/fonts",
+      "scripts/visual-gate.mjs"
+    ],
+    "environment": {
+      "browser": "chromium",
+      "browser_version": "Playwright 1.66.0; Chromium 1259 (Chrome for Testing 160.0.8195.19)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locale": "en-US",
+      "timezone": "UTC",
+      "color_scheme": "dark",
+      "device_scale_factor": 1,
+      "reduced_motion": "reduce",
+      "fixture_set": "tests/visual/fixtures.json",
+      "font_files": [
+        "tests/visual/fonts/inter-latin-wght-normal.woff2"
+      ]
+    },
+    "required_scenarios": [
+      {
+        "id": "footer-desktop",
+        "route": "/iframe.html?id=shared-robelandfooter--default&viewMode=story",
+        "identity": "storybook",
+        "business_state": "approved-design-reference",
+        "baseline_path": "tests/visual/baselines/footer-desktop.png"
+      },
+      {
+        "id": "footer-mobile",
+        "route": "/iframe.html?id=shared-robelandfooter--default&viewMode=story",
+        "identity": "storybook",
+        "business_state": "approved-design-reference",
+        "baseline_path": "tests/visual/baselines/footer-mobile.png"
+      }
+    ],
+    "commands": [
+      ["node", "scripts/visual-gate.mjs"]
+    ]
+  }
+}
+

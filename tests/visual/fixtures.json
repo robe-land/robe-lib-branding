@@ -1,0 +1,11 @@
+{
+  "story": "shared-robelandfooter--default",
+  "navigationTargets": [
+    "storybook-about",
+    "storybook-contact",
+    "storybook-privacy",
+    "storybook-terms"
+  ],
+  "socialAccounts": []
+}
+
