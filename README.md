@@ -30,9 +30,10 @@ decisions.
 
 The Ferris-wheel asset is sourced from
 [`robe-land/.github` branding](https://github.com/robe-land/.github/blob/main/branding/ferris-wheel.svg).
-Keep the packaged copy at `src/assets/ferris-wheel.svg` aligned with the
-canonical asset. The visual-test Inter font and its separate OFL-1.1 license
-are under `tests/visual/fonts/`.
+The existing `public/ferris-wheel.svg` URL is retained for static-asset
+consumers. Keep the packaged copy at `src/assets/ferris-wheel.svg` aligned
+with the canonical asset. The visual-test Inter font and its separate
+OFL-1.1 license are under `tests/visual/fonts/`.
 
 ## Development
 

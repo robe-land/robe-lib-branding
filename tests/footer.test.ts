@@ -1,3 +1,4 @@
+import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { RobeLandFooter, type FooterDestinations } from '../src/footer';
@@ -11,7 +12,7 @@ const storyDestinations: FooterDestinations = {
 
 function renderFooter(destinations: FooterDestinations) {
   return renderToStaticMarkup(
-    <RobeLandFooter destinations={destinations} />,
+    createElement(RobeLandFooter, { destinations }),
   );
 }
 
