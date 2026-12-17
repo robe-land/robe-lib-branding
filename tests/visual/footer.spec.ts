@@ -63,6 +63,10 @@ for (const scenario of scenarios) {
       animations: 'disabled',
       caret: 'hide',
     });
+    await footer.getByRole('navigation', { name: 'Footer navigation' })
+      .getByRole('link', { name: 'About' }).click();
+    await expect(page).toHaveURL(/#storybook-about$/);
+    await expect(page.locator('#storybook-about')).toBeInViewport();
   });
 }
 

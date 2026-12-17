@@ -13,7 +13,7 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./style.css": "./dist/index.css"
+    "./style.css": "./dist/style.css"
   },
   "scripts": {
     "build": "npm run typecheck && tsc -p tsconfig.build.json && vite build",

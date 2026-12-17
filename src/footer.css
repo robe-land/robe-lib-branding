@@ -94,6 +94,11 @@ body,
   width: 24px;
 }
 
+.robe-land-footer__social-link svg {
+  height: 20px;
+  width: 20px;
+}
+
 .robe-land-footer__social-link:hover,
 .robe-land-footer__social-link:focus-visible {
   color: #c9a45c;

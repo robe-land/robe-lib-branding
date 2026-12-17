@@ -1,23 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { RobeLandFooter, type FooterDestinations } from './footer';
 
-function FooterReference() {
+const storyDestinations: FooterDestinations = {
+  about: '#storybook-about',
+  contact: '#storybook-contact',
+  privacy: '#storybook-privacy',
+  terms: '#storybook-terms',
+};
+
+function FooterPresentation({ destinations }: { destinations: FooterDestinations }) {
   return (
     <>
-      <footer aria-label="Robe Land site footer" className="robe-land-footer">
-        <div className="robe-land-footer__brand">
-          <img alt="" src="/ferris-wheel.svg" />
-          <span>Robe Land</span>
-        </div>
-        <nav aria-label="Footer navigation" className="robe-land-footer__navigation">
-          <a href="#storybook-about">About</a>
-          <a href="#storybook-contact">Contact</a>
-          <a href="#storybook-privacy">Privacy</a>
-          <a href="#storybook-terms">Terms</a>
-        </nav>
-        <p className="robe-land-footer__copyright">
-          © {new Date().getFullYear()} Robe Land
-        </p>
-      </footer>
+      <RobeLandFooter destinations={destinations} />
       <section className="storybook-destination" id="storybook-about">
         <h2>About</h2>
         <p>Storybook-only anchor destination for checking footer navigation.</p>
@@ -40,12 +34,22 @@ function FooterReference() {
 
 const meta = {
   title: 'Shared/RobeLandFooter',
-  component: FooterReference,
+  component: FooterPresentation,
   parameters: { layout: 'fullscreen' },
-} satisfies Meta<typeof FooterReference>;
+} satisfies Meta<typeof FooterPresentation>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  args: { destinations: storyDestinations },
+};
+export const Desktop: Story = {
+  args: { destinations: storyDestinations },
+  parameters: { viewport: { defaultViewport: 'footerDesktop' } },
+};
+export const Mobile: Story = {
+  args: { destinations: storyDestinations },
+  parameters: { viewport: { defaultViewport: 'footerMobile' } },
+};
 

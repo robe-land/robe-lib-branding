@@ -13,16 +13,26 @@ the product routes and approved legal destinations are available.
 
 Social account configuration is owned centrally by this repository. Only
 verified, active accounts belong in that configuration; an empty configuration
-renders no social icons. The initial account list is intentionally empty.
+renders no social icons. Configure accounts in `src/social-accounts.ts`; the
+initial account list is intentionally empty. Active links must use verified
+HTTPS destinations.
 
 The component's Storybook presentation provides an isolated demonstration of
 the approved compact, dark footer treatment. Its navigation targets are local
-to the Storybook story, not production destinations.
+to the Storybook story, not production destinations. Consumers must provide
+their actual About, Contact, Privacy, and Terms destinations; blank links,
+placeholder `#` links, and unsafe URL schemes are rejected.
+
+The React component and its stylesheet are separate package exports. Consumers
+must load `@robe-land/branding/style.css` alongside the component. The library
+is not published; consumer wiring and publication remain separate lifecycle
+decisions.
 
 The Ferris-wheel asset is sourced from
 [`robe-land/.github` branding](https://github.com/robe-land/.github/blob/main/branding/ferris-wheel.svg).
-Keep this packaged copy aligned with the canonical asset. The visual-test Inter
-font and its separate OFL-1.1 license are under `tests/visual/fonts/`.
+Keep the packaged copy at `src/assets/ferris-wheel.svg` aligned with the
+canonical asset. The visual-test Inter font and its separate OFL-1.1 license
+are under `tests/visual/fonts/`.
 
 ## Development
 
@@ -41,6 +51,4 @@ Storybook includes `1440 × 900` desktop and `390 × 844` mobile viewports. The
 lifecycle visual gate checks both against the versioned baselines in
 `tests/visual/baselines/`.
 
-The library is not published as an npm package. Consumer wiring and publication
-remain separate lifecycle decisions.
 
