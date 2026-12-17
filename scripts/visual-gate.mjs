@@ -45,7 +45,12 @@ for (const configuredPath of gate.configuration_paths) {
 }
 
 const configFiles = Object.fromEntries(
-  Object.entries(fingerprints).sort(([left], [right]) => left.localeCompare(right)),
+  Object.entries(fingerprints).sort(([left], [right]) => {
+    // Match the lifecycle CLI's code-point sort for stable cross-language hashes.
+    if (left < right) return -1;
+    if (left > right) return 1;
+    return 0;
+  }),
 );
 const verificationConfigHash = sha256(
   JSON.stringify({ files: configFiles }),
