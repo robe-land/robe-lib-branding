@@ -1,0 +1,38 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#storybook-root {
+  margin: 0;
+  min-width: 0;
+}
+
+.storybook-destination {
+  color: #cbd5e1;
+  margin: 24px auto;
+  max-width: 720px;
+  padding: 24px;
+}
+
+.storybook-destination h2 {
+  color: #f8fafc;
+  font-size: 18px;
+  margin: 0;
+}
+
+.storybook-destination p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 8px 0 0;
+}

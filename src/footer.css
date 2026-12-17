@@ -1,19 +1,6 @@
-:root {
-  color-scheme: dark;
-  font-family: Inter, system-ui, sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-* {
+.robe-land-footer,
+.robe-land-footer * {
   box-sizing: border-box;
-}
-
-html,
-body,
-#storybook-root {
-  margin: 0;
-  min-width: 0;
 }
 
 .robe-land-footer {
@@ -21,12 +8,17 @@ body,
   background: #0f172a;
   border-top: 1px solid rgb(148 163 184 / 20%);
   color: #94a3b8;
+  color-scheme: dark;
   display: flex;
   flex-wrap: wrap;
+  font-family: Inter, system-ui, sans-serif;
   font-size: 13px;
+  font-synthesis: none;
   gap: 16px 28px;
   justify-content: space-between;
   padding: 18px clamp(18px, 4vw, 48px);
+  min-width: 0;
+  text-rendering: optimizeLegibility;
   width: 100%;
 }
 
@@ -102,25 +94,6 @@ body,
 .robe-land-footer__social-link:hover,
 .robe-land-footer__social-link:focus-visible {
   color: #c9a45c;
-}
-
-.storybook-destination {
-  color: #cbd5e1;
-  margin: 24px auto;
-  max-width: 720px;
-  padding: 24px;
-}
-
-.storybook-destination h2 {
-  color: #f8fafc;
-  font-size: 18px;
-  margin: 0;
-}
-
-.storybook-destination p {
-  color: #94a3b8;
-  font-size: 12px;
-  margin: 8px 0 0;
 }
 
 @media (max-width: 640px) {

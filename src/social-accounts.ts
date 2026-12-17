@@ -7,9 +7,13 @@ export type SocialPlatform =
   | 'youtube';
 
 export interface SocialAccount {
-  platform: SocialPlatform;
-  href: string;
-  active: boolean;
+  readonly platform: SocialPlatform;
+  readonly href: string;
+  readonly active: boolean;
 }
 
-export const SOCIAL_ACCOUNTS: readonly SocialAccount[] = [];
+const configuredSocialAccounts: readonly SocialAccount[] = [];
+
+export const SOCIAL_ACCOUNTS: readonly Readonly<SocialAccount>[] = Object.freeze(
+  configuredSocialAccounts.map((account) => Object.freeze({ ...account })),
+);

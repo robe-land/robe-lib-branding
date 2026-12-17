@@ -23,6 +23,15 @@ const socialPlatformNames: Record<SocialPlatform, string> = {
   youtube: 'YouTube',
 };
 
+const socialPlatformHosts: Record<SocialPlatform, readonly string[]> = {
+  facebook: ['facebook.com', 'm.facebook.com', 'www.facebook.com'],
+  instagram: ['instagram.com', 'www.instagram.com'],
+  linkedin: ['linkedin.com', 'www.linkedin.com'],
+  tiktok: ['tiktok.com', 'www.tiktok.com'],
+  x: ['twitter.com', 'www.twitter.com', 'x.com', 'www.x.com'],
+  youtube: ['m.youtube.com', 'youtu.be', 'youtube.com', 'www.youtube.com'],
+};
+
 function validateDestination(label: FooterLinkLabel, value: unknown): string {
   if (typeof value !== 'string' || value.trim() === '' || value.trim() === '#') {
     throw new TypeError(`${label} must have a functional destination.`);
@@ -55,8 +64,16 @@ function validateSocialDestination(platform: SocialPlatform, href: string): stri
   } catch {
     throw new TypeError(`${socialPlatformNames[platform]} must have a valid HTTPS URL.`);
   }
-  if (destination.protocol !== 'https:' || destination.hostname === '') {
-    throw new TypeError(`${socialPlatformNames[platform]} must have a valid HTTPS URL.`);
+  if (
+    destination.protocol !== 'https:'
+    || !socialPlatformHosts[platform].includes(destination.hostname)
+    || destination.port !== ''
+    || destination.username !== ''
+    || destination.password !== ''
+  ) {
+    throw new TypeError(
+      `${socialPlatformNames[platform]} must use HTTPS on its platform domain.`,
+    );
   }
   return destination.href;
 }

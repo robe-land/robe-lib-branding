@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
 import '../tests/visual/fonts/fonts.css';
+import './footer-reference.css';
 import '../src/footer.css';
 
 const preview: Preview = {
